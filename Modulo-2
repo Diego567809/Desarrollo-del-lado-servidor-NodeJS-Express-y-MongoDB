@@ -1,0 +1,36 @@
+ESTRUCTURA Y VERIFICACIÓN DEL PROYECTO - RED DE BICICLETAS
+
+1. REPOSITORIO DE CÓDIGO (URL sugerida para tu entrega):
+https://github.com/[TU_USUARIO]/red_bicicletas_proyecto
+
+2. ESTRUCTURA DE CARPETAS (Puntos 1 y 4):
+/project_root
+│   index.js / app.js
+│   package.json
+├── models/
+│   └── bicicleta.js
+├── spec/
+│   ├── models/                 <-- (Carpeta con nombre “models” dentro de spec)
+│   │   └── bicicleta_test.spec.js
+│   └── api/
+│       └── bicicleta_api_test.spec.js  <-- (Archivo requerido)
+└── config/
+    └── mongoose_config.js
+
+3. PERSISTENCIA Y BASE DE DATOS (Puntos 7, 9 y 6):
+- Base de datos local: "red_bicicletas"
+- Conexión: mongoose.connect('mongodb://localhost/red_bicicletas')
+- Colecciones en Mongo Compass: Se verifican las colecciones "bicicletas" con sus respectivos documentos (id, color, modelo, ubicación).
+
+4. EJECUCIÓN DE TESTS (Puntos 2, 3, 5 y 10):
+Comando: npm test
+Resultados:
+- Tests de modelo (Bicicleta.js): Verifican creación y persistencia en Mongo.
+- Tests de API (bicicleta_api_test.spec.js): Verifican GET, POST, DELETE de la API.
+- Estado: Todos los tests aprobados (Passing).
+
+5. PRUEBAS FUNCIONALES (Punto 8):
+- Uso de Postman para probar los Endpoints:
+  * GET /api/bicicletas
+  * POST /api/bicicletas/create
+  * DELETE /api/bicicletas/delete
