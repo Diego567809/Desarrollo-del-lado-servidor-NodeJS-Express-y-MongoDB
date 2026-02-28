@@ -1,0 +1,45 @@
+==================================================
+DOCUMENTACIÓN TÉCNICA Y EVIDENCIAS DE PROYECTO
+==================================================
+
+1. REPOSITORIO Y DESPLIEGUE (URL):
+   https://github.com/[TU_USUARIO]/red_bicicletas_proyecto
+   URL Heroku: https://[nombre-de-tu-app].herokuapp.com/
+
+2. ESTRUCTURA DE CARPETAS Y ARCHIVOS (models/spec):
+   /models
+     - bicicleta.js
+     - usuario.js (Con método findOneOrCreateByGoogle)
+     - token.js
+   /spec
+     - /models
+       - bicicleta_test.spec.js (Pruebas con persistencia)
+     - /api
+       - bicicleta_api_test.spec.js (Pruebas JWT y CRUD)
+
+3. CONFIGURACIÓN DE BASE DE DATOS (Mongoose):
+   - Local (.env): MONGO_URI=mongodb://localhost/red_bicicletas
+   - Producción (Heroku Config Vars): MONGO_URI=mongodb+srv://[user]:[pass]@cluster.mongodb.net/red_bicicletas
+
+4. AUTENTICACIÓN Y SESIONES (Passport.js):
+   - Archivo: config/passport.js
+   - Funciones de serialización implementadas:
+     passport.serializeUser((user, done) => { ... });
+     passport.deserializeUser((id, done) => { ... });
+   - Estrategias: Local, Google (OAuth2), Facebook.
+
+5. SEGURIDAD Y JWT (Postman Testing):
+   - Autenticación API: POST /api/auth/login -> Devuelve JSON Web Token.
+   - Acceso recursos: GET /api/bicicletas -> Header: Authorization: Bearer <token>.
+   - Protección URL: URL protegidas redirigen a /login si no hay sesión activa.
+
+6. GESTIÓN DE CORREOS (Mailer):
+   - Desarrollo: Ethereal.email (previsualización local).
+   - Producción: SendGrid (envío real configurado en Heroku vars).
+   - Link de verificación: Enviar email con token al registrarse.
+
+7. MONITOREO Y PRODUCCIÓN:
+   - Librería NewRelic requerida en app.js: require('newrelic');
+   - Variable de entorno: NODE_ENV=production
+
+==================================================
