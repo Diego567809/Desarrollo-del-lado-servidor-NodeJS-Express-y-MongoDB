@@ -1,0 +1,48 @@
+ESTRUCTURA DE PROYECTO Y EVIDENCIAS DE FUNCIONALIDAD - NOODLE/PASSPORT
+
+1. ATRIBUTOS DEL MODELO DE USUARIO (models/usuario.js):
+   - email: { type: String, required: true, unique: true, match: [/.+\@.+\..+/, 'Email inválido'] }
+   - password: { type: String, required: true }
+   - passwordResetToken: String
+   - passwordResetTokenExpires: Date
+   - verificado: { type: Boolean, default: false }
+
+2. MODELO DE TOKEN (models/token.js):
+   - _userId: { type: mongoose.Schema.Types.ObjectId, required: true, ref: 'Usuario' }
+   - token: { type: String, required: true }
+   - createdAt: { type: Date, required: true, default: Date.now, expires: 43200 } // Expira en 12h
+
+3. IMPLEMENTACIÓN DE EMAIL (config/mailer.js):
+   - Se utiliza Nodemailer configurado con un transporte SMTP (ej. Gmail o Mailtrap) para el envío de correos electrónicos.
+
+4. EMAIL DE BIENVENIDA Y VERIFICACIÓN:
+   - Contenido: "¡Bienvenido! Por favor verifica tu cuenta haciendo clic en el siguiente enlace: http://localhost:3000/auth/verificar/ + token"
+
+5. VISTAS (views/):
+   - views/auth/login.pug
+   - views/auth/register.pug
+   - views/auth/forgotPassword.pug
+   - views/auth/resetPassword.pug
+
+6. PASSPORT.JS (config/passport.js):
+   - passport.serializeUser((user, done) => { done(null, user.id); });
+   - passport.deserializeUser((id, done) => { Usuario.findById(id, (err, user) => { done(err, user); }); });
+
+7. PRUEBA DE CREDENCIALES (Login):
+   - Correctas: Redirige a /bicicletas.
+   - Incorrectas: Redirige a /login con mensaje de error "Usuario o contraseña incorrectos".
+
+8. PROTECCIÓN DE RUTAS (Middleware):
+   - Al intentar acceder a /bicicletas sin loguearse -> Redirección a /login.
+   - Al intentar acceder a /admin directamente -> Acceso denegado.
+
+9. AUTENTICACIÓN POSTMAN (JWT):
+   - POST: http://localhost:3000/api/auth/login
+   - Body: {"email": "test@test.com", "password": "password123"}
+   - Respuesta: {"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."}
+
+10. CONSUMO DE API CON TOKEN (Postman):
+    - GET: http://localhost:3000/api/bicicletas
+    - Headers: Authorization -> Bearer <token_obtenido>
+    - Respuesta: Listado de bicicletas (JSON).
+    - Sin Token: Respuesta 401 Unauthorized {"message": "No token provided"}.
